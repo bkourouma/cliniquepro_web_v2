@@ -92,8 +92,8 @@ Les journalistes et les sites partenaires mettent un lien vers une ressource uti
   6. Ce qu'un logiciel change, sans promesse chiffrée.
   7. Questions fréquentes.
 - Règles : rester au niveau des capacités de `positionnement.ts` (règle 7), ne citer aucun assureur nommément sans source (règle 7), aucun chiffre inventé (règle 11). Chaque fait réglementaire doit avoir une source publique citée en bas de page.
-- Title proposé : « Tiers payant en clinique privée : le guide » (43 caractères).
-- Meta description proposée : « Prise en charge par les assurances en clinique privée en Côte d'Ivoire : étapes, pièces, causes de rejet et suivi des créances par assureur. » (143 caractères).
+- Title proposé : « Tiers payant en clinique privée : le guide » (42 caractères).
+- Meta description proposée : « Prise en charge par les assurances en clinique privée en Côte d'Ivoire : étapes, pièces, causes de rejet et suivi des créances par assureur. » (140 caractères).
 - Liens internes : depuis `/facturation-assurance-clinique`, `/guides` et `/wiki/assurances`. Vers `/facturation-assurance-clinique`.
 - Cette page servira de point d'accroche pour R7 (presse) et R8 (ACPCI).
 
