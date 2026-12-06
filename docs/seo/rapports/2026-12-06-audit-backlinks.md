@@ -39,7 +39,7 @@ Il y a deux problèmes dans l'écosystème Alliance Consultants lui-même :
 Les trois actions les plus rentables :
 
 1. Faire pointer allianceconsultants.net vers le site vitrine et différencier sa page solution (R1).
-2. Créer les profils gratuits qui donnent un premier lien rapide : Google Business Profile, LinkedIn, Appvizer et 4 annuaires (R3 à R5).
+2. Créer les profils gratuits qui donnent un premier lien rapide : Google Business Profile, LinkedIn, Appvizer et 5 annuaires (R3 à R5).
 3. Produire une ressource qui mérite un lien de la presse, puis la proposer aux médias ivoiriens (R6, R7).
 
 ## 2. Chiffres clés
