@@ -121,6 +121,86 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "guide-logiciel-de-gestion-de-cabinet-medical",
+    title: "Optimiser son logiciel de cabinet médical",
+    h1: "Guide pratique : comment optimiser votre logiciel de gestion de cabinet médical",
+    description: "Une méthode en 4 étapes pour tirer le meilleur de votre logiciel de gestion de cabinet médical : audit, choix, mise en place, suivi.",
+    published: "2026-12-16",
+    lead: "Un logiciel de gestion de cabinet médical ne produit des effets que s'il est bien choisi, bien installé et bien utilisé. Ce guide propose une méthode en quatre étapes pour les médecins, les directeurs de cliniques privées, les gestionnaires de centres médicaux et les comptables de santé. Il traite de gestion d'établissement, sans conseil médical.",
+    sections: [
+      {
+        h2: "Pourquoi le sujet compte aujourd'hui",
+        paragraphs: [
+          "Dans un cabinet ou une clinique privée, une grande partie du temps part dans l'administratif : agenda, accueil, dossiers, facturation, suivi des assurances, caisse, comptabilité. Chaque information ressaisie ou recherchée sur papier est du temps qui n'est pas consacré aux patients.",
+          "Un logiciel de gestion de cabinet médical réunit ces tâches dans un même outil. Mais l'outil seul ne suffit pas : ce sont la méthode de choix et la manière de l'adopter qui font la différence, en Côte d'Ivoire comme ailleurs en Afrique.",
+        ],
+      },
+      {
+        h2: "1. Les défis majeurs rencontrés sur le terrain",
+        paragraphs: ["Les mêmes freins reviennent d'un établissement à l'autre :"],
+        bullets: [
+          "des outils dispersés (cahier, tableur, messagerie) qui ne se parlent pas, avec des informations saisies plusieurs fois ;",
+          "une facturation et un suivi des assurances difficiles à rapprocher de la caisse et de la comptabilité ;",
+          "un logiciel choisi sur sa seule vitrine, sans l'avoir essayé sur ses propres situations de travail ;",
+          "une équipe peu formée, qui retourne vite au papier pour les cas qu'elle ne maîtrise pas ;",
+          "aucun indicateur de départ, donc aucun moyen de savoir si l'outil améliore réellement l'organisation.",
+        ],
+      },
+      {
+        h2: "2. La méthode en 4 étapes clés",
+        paragraphs: ["Suivez ces quatre étapes dans l'ordre : chacune prépare la suivante."],
+      },
+      {
+        h2: "Étape 1 : auditer l'existant et les besoins",
+        paragraphs: [
+          "Décrivez le parcours d'un patient de l'accueil à l'encaissement, puis repérez les points où l'on ressaisit, où l'on cherche une information ou où l'on attend. Notez qui fait quoi : médecin, réception, caisse, comptabilité.",
+          "Concluez par une liste courte de priorités, classées par impact sur votre quotidien. Elle servira de grille pour comparer les solutions.",
+        ],
+      },
+      {
+        h2: "Étape 2 : choisir la solution adaptée",
+        paragraphs: [
+          "Comparez les solutions sur les mêmes critères : périmètre fonctionnel, prix publié, mise en route, hébergement, sauvegarde des données, limites annoncées. Demandez une démonstration sur vos propres situations : l'accueil d'un patient assuré, une consultation, un encaissement suivi de la fermeture de caisse.",
+          "Pour trancher entre un logiciel prêt à l'emploi et un développement sur mesure, lisez le guide [Logiciel de clinique : SaaS ou sur mesure ?](/guides/logiciel-clinique-saas-ou-sur-mesure).",
+        ],
+      },
+      {
+        h2: "Étape 3 : mettre en place et former les équipes",
+        paragraphs: [
+          "Reprenez vos données existantes, paramétrez l'outil pour votre spécialité et désignez une personne référente dans l'équipe. Formez chaque métier à ce qui le concerne : la réception à l'agenda et à l'accueil, les médecins à la consultation, la caisse à l'encaissement.",
+          "Avancez par étapes : démarrez par les usages les plus fréquents, puis élargissez quand l'équipe est à l'aise.",
+        ],
+      },
+      {
+        h2: "Étape 4 : mesurer et optimiser en continu",
+        paragraphs: [
+          "Reprenez les points douloureux relevés à l'étape 1 et vérifiez s'ils ont disparu : ressaisies, recherches de dossiers, rapprochement des encaissements. Organisez un point régulier avec l'équipe pour recueillir les difficultés et ajuster les réglages.",
+          "Comparez ce que l'outil vous coûte à ce qu'il vous fait gagner en temps et en clarté, avec vos propres constats plutôt que des moyennes extérieures.",
+        ],
+      },
+      {
+        h2: "3. Les avantages compétitifs à long terme",
+        paragraphs: [
+          "Un logiciel bien maîtrisé rend l'organisation plus lisible : chacun retrouve l'information au même endroit, la facturation et la caisse restent cohérentes avec la comptabilité, et la direction dispose de tableaux de bord pour décider.",
+          "Pour le patient, l'accueil est plus fluide ; pour l'équipe, les tâches répétitives diminuent. Avec le temps, cette régularité devient un atout face aux structures qui fonctionnent encore avec des outils dispersés.",
+        ],
+      },
+      {
+        h2: "Ce que CliniquePro apporte à la démarche",
+        paragraphs: [
+          "CliniquePro est un logiciel prêt à l'emploi, édité à Abidjan par Alliance Consultants, pour les cliniques privées, les centres de santé privés et les cabinets médicaux. Pour le détail du produit côté cabinet, consultez la page [logiciel de cabinet médical](/logiciel-cabinet-medical) ; les prix sont publiés sur la page des [tarifs](/tarifs).",
+          `CliniquePro ne couvre pas ${NOT_COVERED[0]}, ${NOT_COVERED[1]} ni ${NOT_COVERED[2]} : il couvre le parcours de la consultation à la comptabilité.`,
+        ],
+      },
+      {
+        h2: "Conclusion : passer à l'action",
+        paragraphs: [
+          "Commencez par un diagnostic de vos processus actuels, identifiez deux ou trois priorités, puis testez une solution sur vos cas réels. Pour voir comment CliniquePro répond à votre organisation, demandez une démonstration ou [contactez l'équipe](/contact). Les réponses aux questions courantes sont dans la [FAQ](/faq).",
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
