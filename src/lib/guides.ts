@@ -201,6 +201,67 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "actu-sante-numerique-des-professionnels-decideurs-publics-d-",
+    title: "Santé numérique : l'actualité d'Antalya",
+    h1: "Actualité : Santé numérique, des professionnels et décideurs d'Asie, d'Europe et d'Afrique partagent leurs expériences",
+    description: "Santé numérique : des professionnels et décideurs partagent leurs expériences à Antalya. Ce que cela change pour votre établissement en Côte d'Ivoire.",
+    published: "2026-12-17",
+    lead: "Selon Fraternité Matin, des professionnels et des décideurs publics d'Asie, d'Europe et d'Afrique ont partagé leurs expériences sur les solutions innovantes en santé numérique, à Antalya. Cet article rappelle ce fait, puis en tire des pistes de réflexion pour les médecins, les directeurs de cliniques privées, les gestionnaires de centres médicaux et les comptables de santé. Il traite de gestion d'établissement, sans conseil médical.",
+    sections: [
+      {
+        h2: "1. Ce qui vient de se passer",
+        paragraphs: [
+          "Fraternité Matin rapporte que des professionnels et des décideurs publics d'Asie, d'Europe et d'Afrique se sont retrouvés à Antalya pour partager leurs expériences sur les solutions innovantes en matière de santé numérique. Le titre de l'article est : « Santé numérique : des professionnels, décideurs publics d'Asie, d'Europe et d'Afrique… partagent leurs expériences sur les solutions innovantes à Antalya ».",
+          "Nous nous en tenons à ce que le titre de cet article de presse indique. Nous ne détaillons ni les participants, ni les programmes présentés, ni d'éventuels engagements : pour le contenu complet, reportez-vous à l'article de [Fraternité Matin](https://www.fratmat.info/article/2646141/societe/sante-numerique-des-professionnels-decideurs-publics-dasie-deurope-et-dafriquepartagent-leurs-experiences-sur-les-solutions-innovantes-a-antalya).",
+        ],
+      },
+      {
+        h2: "2. Décryptage : ce que cela peut changer pour votre activité",
+        paragraphs: [
+          "Un tel rendez-vous confirme que la santé numérique est un sujet de partage entre pays et entre continents, y compris l'Afrique. Pour une structure privée en Côte d'Ivoire, il n'impose pas de nouvelle obligation : il rappelle surtout que l'organisation numérique d'un établissement devient un sujet de direction à part entière.",
+        ],
+      },
+      {
+        h2: "Enjeux opérationnels",
+        paragraphs: ["Pour un cabinet, une clinique ou un centre médical privé, la question concrète est celle de l'organisation quotidienne :"],
+        bullets: [
+          "un parcours patient lisible, de l'accueil à l'encaissement, sans ressaisie ;",
+          "des informations retrouvées au même endroit par la réception, les médecins et la caisse ;",
+          "une équipe formée aux outils choisis, pour qu'ils soient réellement utilisés.",
+        ],
+      },
+      {
+        h2: "Enjeux financiers et de pilotage",
+        paragraphs: [
+          "Pour les directeurs et les comptables de santé, le numérique pose la question de la cohérence entre facturation, suivi des assurances, caisse et comptabilité. Un outil qui relie ces étapes facilite le rapprochement et donne à la direction une vision claire de l'activité.",
+          "Côté réglementaire, restez attentif aux textes applicables à la protection des données de vos patients. Nous ne présentons pas d'obligation nouvelle liée à cette actualité : en cas de doute, rapprochez-vous de vos conseils juridiques.",
+        ],
+      },
+      {
+        h2: "Opportunités et risques à anticiper",
+        paragraphs: [
+          "L'opportunité est de profiter de cette attention portée à la santé numérique pour faire le point sur vos propres outils. Le risque est inverse : choisir un logiciel par effet de mode, sans l'essayer sur vos situations de travail, ou le déployer sans former l'équipe.",
+        ],
+      },
+      {
+        h2: "3. Nos conseils : trois actions prioritaires",
+        paragraphs: ["Trois actions simples pour avancer sans vous disperser :"],
+        bullets: [
+          "Cartographier votre parcours actuel : notez où l'on ressaisit, où l'on cherche une information, où l'on attend. C'est la base de toute décision.",
+          "Tester avant de choisir : demandez une démonstration sur vos propres situations (accueil d'un patient assuré, consultation, encaissement, fermeture de caisse).",
+          "Former et désigner un référent : chaque métier doit savoir utiliser ce qui le concerne, avec une personne de l'équipe pour relayer les questions.",
+        ],
+      },
+      {
+        h2: "4. Conclusion et accompagnement",
+        paragraphs: [
+          "CliniquePro est un logiciel prêt à l'emploi, édité à Abidjan par Alliance Consultants, pour les cliniques privées, les centres de santé privés et les cabinets médicaux. Il couvre le parcours de la consultation à la comptabilité ; le détail se trouve sur la page [logiciel de cabinet médical](/logiciel-cabinet-medical), et les prix sont publiés sur la page des [tarifs](/tarifs).",
+          `CliniquePro ne couvre pas ${NOT_COVERED[0]}, ${NOT_COVERED[1]} ni ${NOT_COVERED[2]}. Pour voir comment il répond à votre organisation, demandez une démonstration ou [contactez l'équipe](/contact). Pour choisir entre un logiciel prêt à l'emploi et un développement sur mesure, lisez le guide [Logiciel de clinique : SaaS ou sur mesure ?](/guides/logiciel-clinique-saas-ou-sur-mesure).`,
+        ],
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
