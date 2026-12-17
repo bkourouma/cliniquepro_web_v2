@@ -29,6 +29,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/guides": "2026-11-04",
   "/guides/logiciel-clinique-saas-ou-sur-mesure": "2026-10-16",
   "/guides/guide-logiciel-de-gestion-de-cabinet-medical": "2026-12-16",
+  "/guides/actu-sante-numerique-des-professionnels-decideurs-publics-d-": "2026-12-17",
   // Pages légales : texte inchangé depuis leur rédaction (dates affichées en bas de page)
   "/mentions-legales": "2026-10-02",
   "/confidentialite": "2026-10-23",
