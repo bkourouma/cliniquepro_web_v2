@@ -11,7 +11,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/fonctionnalites": "2026-10-16",
   "/tarifs": "2026-10-16",
   "/faq": "2026-10-16",
-  "/a-propos": "2026-10-16",
+  "/a-propos": "2026-12-18",
   "/contact": "2026-11-04",
   "/wiki": "2026-11-04",
   // Les 10 domaines du wiki (/wiki/<domaine>) : repris de la clé « /wiki/* »
@@ -30,8 +30,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/guides/logiciel-clinique-saas-ou-sur-mesure": "2026-10-16",
   "/guides/guide-logiciel-de-gestion-de-cabinet-medical": "2026-12-16",
   "/guides/actu-sante-numerique-des-professionnels-decideurs-publics-d-": "2026-12-17",
-  // Pages légales : texte inchangé depuis leur rédaction (dates affichées en bas de page)
-  "/mentions-legales": "2026-10-02",
+  // Pages légales : dates affichées en bas de page (mentions légales : raison sociale ajoutée le 18 décembre 2026)
+  "/mentions-legales": "2026-12-18",
   "/confidentialite": "2026-10-23",
 };
 
