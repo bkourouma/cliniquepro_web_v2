@@ -45,6 +45,17 @@ export const social = {
 
 export const legal = {
   publisher: "Alliance Consultants",
+  // Raison sociale, création et identifiant d'entité : mêmes valeurs que sur allianceconsultants.net, pour que les moteurs
+  // reconnaissent une seule et même société derrière tous les sites (publiées par le site de l'éditeur le 18 décembre 2026).
+  publisherLegalName: "Alliance Computer Consultants",
+  publisherFounded: "2003",
+  publisherEntityId: "https://allianceconsultants.net#organization",
+  publisherProfiles: [
+    "https://www.linkedin.com/company/alliance-consultants-rci/",
+    "https://www.facebook.com/ACC225",
+    "https://www.youtube.com/@Envol_IA",
+    "https://x.com/acc_225",
+  ],
   rccm: "CI-ABJ-2014-B-20956",
   taxId: "1438224 S", // numéro de compte contribuable (CC)
   publicationDirector: "Baba KOUROUMA",

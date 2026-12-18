@@ -8,10 +8,10 @@ export const metadata: Metadata = pageMetadata({ title: "Mentions légales", des
 
 export default function MentionsLegalesPage() {
   return (
-    <LegalPage title="Mentions légales" updated="2 octobre 2026">
+    <LegalPage title="Mentions légales" updated="18 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
-        Le site <strong>{SITE_URL.replace("https://", "")}</strong> est édité par <strong>{legal.publisher}</strong>, {contact.city}.
+        Le site <strong>{SITE_URL.replace("https://", "")}</strong> est édité par <strong>{legal.publisher}</strong> (raison sociale : {legal.publisherLegalName}), éditeur de logiciels à {contact.city} depuis {legal.publisherFounded}.
       </p>
       <ul>
         <li>RCCM : {legal.rccm}</li>
