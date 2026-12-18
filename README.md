@@ -77,7 +77,10 @@ Les prompts pour générer ces images sont dans `docs/PROMPTS-CONTENU.md`.
 ## Déploiement (serveur `alliance`)
 
 Le site tourne dans le conteneur Docker `cliniquepro-site` (image `cliniquepro-site:latest`, port local `127.0.0.1:3030`),
-derrière nginx (`/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net`). Dossier sur le serveur :
+derrière nginx. Adresse publique : `https://cliniquepro.cloud` (configuration proposée dans `deploy/nginx/`, passage au
+nouveau domaine décrit dans `docs/BASCULE-DOMAINE-cliniquepro-cloud.md`) ; l'ancienne adresse
+`cliniquepro-web.allianceconsultants.net` (`/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net`) y renvoie
+en 301. Dossier sur le serveur :
 `/home/deployer/apps/cliniquepro-web-v2` (utilisateur `deployer`).
 
 ### Déploiement automatique (procédure normale)

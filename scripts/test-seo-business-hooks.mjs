@@ -6,7 +6,7 @@ import ts from 'typescript';
 import * as reception from '../src/lib/lead-reception-server.mjs';
 
 const CLINIQUE = true;
-const origin = CLINIQUE ? 'https://cliniquepro-web.allianceconsultants.net' : 'https://immotopia.cloud';
+const origin = CLINIQUE ? 'https://cliniquepro.cloud' : 'https://immotopia.cloud';
 const sourceId = CLINIQUE ? 'site-form-clinique-v1' : 'site-form-immotopia-v1';
 const submissionId = '123e4567-e89b-42d3-a456-426614174000';
 const receiptId = '123e4567-e89b-42d3-a456-426614174111';

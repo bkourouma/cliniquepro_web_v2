@@ -7,7 +7,7 @@ const CLINIQUE = true;
 const config = {
   source: CLINIQUE ? 'site-vitrine-cliniquepro' : 'site-vitrine',
   sourceId: CLINIQUE ? 'site-form-clinique-v1' : 'site-form-immotopia-v1',
-  siteOrigin: CLINIQUE ? 'https://cliniquepro-web.allianceconsultants.net' : 'https://immotopia.cloud',
+  siteOrigin: CLINIQUE ? 'https://cliniquepro.cloud' : 'https://immotopia.cloud',
   fields: ['structure', 'volume', ...(CLINIQUE ? ['need'] : []), 'role', 'name', 'company', 'email', 'phone'],
 };
 const submissionId = '123e4567-e89b-42d3-a456-426614174000';

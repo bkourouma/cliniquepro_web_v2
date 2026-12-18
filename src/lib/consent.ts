@@ -93,7 +93,7 @@ export function applyConsentEffects(
 }
 
 /** Domaine où la balise est autorisée (comme Umami) : le vrai site, ni le développement ni un aperçu. */
-export const ANALYTICS_HOSTS = ["cliniquepro-web.allianceconsultants.net"];
+export const ANALYTICS_HOSTS = ["cliniquepro.cloud"];
 
 export function shouldLoadAnalytics(opts: {
   nodeEnv: string | undefined;

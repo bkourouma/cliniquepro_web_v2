@@ -7,7 +7,7 @@ export const runtime = 'nodejs';
 const config = {
   source: 'site-vitrine-cliniquepro',
   sourceId: 'site-form-clinique-v1',
-  siteOrigin: 'https://cliniquepro-web.allianceconsultants.net',
+  siteOrigin: 'https://cliniquepro.cloud',
   fields: ['structure', 'volume', 'need', 'role', 'name', 'company', 'email', 'phone'],
 };
 const environment = () => ({

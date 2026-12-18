@@ -2,7 +2,7 @@
 // Éditeur : Alliance Consultants (identité légale reprise de immotopia.cloud, même éditeur). Adresse e-mail dédiée à CliniquePro.
 
 export const SITE_NAME = "CliniquePro";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cliniquepro-web.allianceconsultants.net";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cliniquepro.cloud";
 // Adresse de connexion à l'application (variable NEXT_PUBLIC_APP_URL pour la changer)
 export const APP_LOGIN_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://cliniquepro.allianceconsultants.net/demo-login";
 
@@ -22,7 +22,7 @@ export function absoluteUrl(path = "/") {
 export const analytics = {
   scriptUrl: "https://analytics.allianceconsultants.net/script.js",
   websiteId: "a6623f9b-ed4b-4dc8-816e-32c25460f57d",
-  domains: "cliniquepro-web.allianceconsultants.net",
+  domains: "cliniquepro.cloud",
 };
 
 export const contact = {
