@@ -33,7 +33,7 @@ Ce tableau date de 17 h 40 UTC : le DNS était en place, il restait le certifica
 - `www` et `http` renvoient en 301 vers `https://cliniquepro.cloud/…` en gardant le chemin ;
 - l'adresse canonique des pages est encore l'ancienne, comme attendu à ce stade.
 
-Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration nginx réellement installée n'a pas été lue ; elle peut différer des fichiers proposés dans `deploy/nginx/`.
+Les contrôles de l'étape 1 passent : reprendre à l'étape 2. L'installation a été faite à la demande de l'utilisateur, en dehors de cette pull request. Le fichier du serveur fait foi ; `deploy/nginx/cliniquepro-cloud.conf` reste la proposition d'origine, sans comparaison ligne à ligne.
 
 ## Ce que change la pull request
 
@@ -49,9 +49,11 @@ Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration
 
 Chaque étape a son contrôle. Ne pas passer à la suivante si le contrôle échoue.
 
-### Étape 1 — Certificat et nginx du nouveau domaine (aucun effet sur l'adresse actuelle)
+### Étape 1 — Certificat et nginx du nouveau domaine (aucun effet sur l'adresse actuelle) — faite le 18 décembre 2026
 
-Le vhost actuel du site n'est pas dans ce dépôt. Le relire d'abord et reprendre dans `deploy/nginx/cliniquepro-cloud.conf` toute règle qui lui est propre :
+**Faite.** Le vhost `/etc/nginx/sites-available/cliniquepro.cloud` est en place et activé, il sert le même conteneur que l'ancienne adresse (`127.0.0.1:3030`), et le certificat est renouvelé par certbot (informations données par la session qui l'a posé, à la demande de l'utilisateur ; non relues ici). Les commandes ci-dessous restent pour mémoire : **ne pas les rejouer**, elles écraseraient le fichier en place. Seul le contrôle en fin d'étape reste utile.
+
+Pour mémoire, avant une réinstallation : le vhost de l'ancienne adresse n'est pas dans ce dépôt. Le relire d'abord et reprendre dans `deploy/nginx/cliniquepro-cloud.conf` toute règle qui lui est propre :
 
 ```bash
 ssh alliance "sudo cat /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net"
@@ -133,6 +135,7 @@ Envoyer ensuite une demande de démonstration de test depuis `https://cliniquepr
   - le domaine du site et sa propriété Search Console y sont enregistrés à part (page `/seo/<site>/parametres`) ; ils ne suivent pas Umami ;
   - **avant** de changer le domaine du site, le tableau de bord doit connaître `cliniquepro.cloud` dans ses profils de blog (`src/lib/seo/superviseur/blog/site-profiles.ts`), sinon le superviseur ne peut plus préparer d'article pour ce site ;
   - **le formulaire de démonstration** : le tableau de bord refuse les demandes (réponse 503) si le domaine enregistré pour la source `site-form-clinique-v1` n'est pas identique au domaine du site. Les deux se changent ensemble (le premier est en base, sans écran). Tant que le domaine du site n'est pas modifié dans le tableau de bord, la réception continue de fonctionner ;
+  - journaux des robots : sur le serveur, la table d'hôtes de `/etc/nginx/conf.d/mission-control-seo-robots.conf` ne reconnaît que les anciennes adresses ; y ajouter `cliniquepro.cloud`, sinon les passages de Googlebot sur le nouveau domaine ne sont pas journalisés (signalé le 18 décembre 2026 par la session qui a posé nginx, non relu ici) ;
   - changer la propriété Search Console **efface** l'historique Search Console importé pour ce site, puis le réimporte depuis la nouvelle propriété, qui démarre vide : à faire en connaissance de cause.
 
 ### Étape 5 — Liens venant des autres sites
