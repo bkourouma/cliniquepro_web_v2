@@ -8,7 +8,8 @@ import { GUIDE_AUTHOR } from "@/lib/guides";
 import { AUDIENCE, EXTRA_CAPABILITIES, SOFTWARE_CATEGORY, SOFTWARE_DESCRIPTION } from "@/lib/positionnement";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-const PUBLISHER_ID = `${SITE_URL}/#publisher`;
+// Même identifiant que celui émis par allianceconsultants.net : l'éditeur est une seule entité d'un site à l'autre.
+const PUBLISHER_ID = legal.publisherEntityId;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const SOFTWARE_ID = `${SITE_URL}/#software`;
 
@@ -52,7 +53,11 @@ export function SiteJsonLd() {
             "@type": "Organization",
             "@id": PUBLISHER_ID,
             name: legal.publisher,
+            legalName: legal.publisherLegalName,
+            alternateName: legal.publisherLegalName,
+            foundingDate: legal.publisherFounded,
             url: legal.publisherSite,
+            sameAs: legal.publisherProfiles,
             address: postalAddress,
             areaServed: "CI",
             brand: { "@id": ORGANIZATION_ID },

@@ -71,7 +71,7 @@ export function GET() {
     "## Informations légales et contact",
     "",
     `- [Mentions légales](${absoluteUrl("/mentions-legales")}) · [Confidentialité](${absoluteUrl("/confidentialite")})`,
-    `- Éditeur : ${legal.publisher} (RCCM ${legal.rccm}), ${contact.city}`,
+    `- Éditeur : ${legal.publisher} (raison sociale : ${legal.publisherLegalName}), société créée en ${legal.publisherFounded} (RCCM ${legal.rccm}), ${contact.city}`,
     `- Téléphone / WhatsApp : ${contact.phone} · E-mail : ${contact.email}`,
     `- Page Facebook : ${social.facebook}`,
     `- Dernière mise à jour du contenu : ${SITE_UPDATED}`,

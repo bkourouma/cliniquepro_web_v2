@@ -99,10 +99,13 @@ export default function AProposPage() {
 
           <h2>Qui édite CliniquePro</h2>
           <p>
-            {PUBLISHED_BY}. {legal.publisher} est une société basée à {contact.city} (RCCM {legal.rccm}, compte contribuable {legal.taxId}). Le
+            {PUBLISHED_BY}. {legal.publisher} (raison sociale : {legal.publisherLegalName}) est un éditeur de logiciels basé à {contact.city} depuis {legal.publisherFounded} (RCCM {legal.rccm}, compte contribuable {legal.taxId}). Le
             directeur de la publication est {legal.publicationDirector}. Les informations complètes figurent dans les{" "}
             <Link href="/mentions-legales" className={link}>mentions légales</Link> ; le site de l&apos;éditeur est{" "}
             <a href={legal.publisherSite} target="_blank" rel="noopener noreferrer" className={link}>{legal.publisherSite.replace("https://", "")}</a>.
+          </p>
+          <p>
+            Le nom CliniquePro ressemble à celui d&apos;autres logiciels. Pour ne pas les confondre, retenez l&apos;éditeur, {legal.publisher} (Abidjan), et l&apos;adresse de ce site.
           </p>
 
           <h2>Notre façon de présenter le produit</h2>
