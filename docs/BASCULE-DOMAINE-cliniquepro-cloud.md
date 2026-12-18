@@ -1,8 +1,20 @@
 # Passage du site au domaine `cliniquepro.cloud`
 
-> Ce document accompagne la branche `seo/domaine-cliniquepro-cloud` (SEO R6 du rapport du 2026-12-18). **Rien n'est en ligne tant que la pull request n'est pas fusionnée**, et rien n'a été modifié sur le serveur : les fichiers de `deploy/nginx/` sont des propositions.
+> **Bascule faite le 18 décembre 2026.** Ce document reste comme trace et pour le retour arrière (SEO R6 du rapport du 2026-12-18, branche `seo/domaine-cliniquepro-cloud`). **Ne rejouer aucune commande serveur des étapes 1 et 3** : elles remplaceraient les fichiers en place.
 
-## ⚠ À ne pas fusionner avant l'étape 1
+## ✅ Bascule faite le 18 décembre 2026
+
+Constat par requêtes publiques, le 18 décembre 2026 à 21 h 28 UTC :
+
+- la pull request #92 est fusionnée (commit `73faa19`) et déployée : `https://cliniquepro.cloud/` sert cette version ; adresse canonique, plan de site, `robots.txt` et données structurées sont sur `https://cliniquepro.cloud` ;
+- l'ancienne adresse renvoie en 301 vers la même page du nouveau domaine, chemin et paramètres conservés, en un seul saut (HTTP comme HTTPS) ;
+- les liens du site Alliance, d'ImmoTopia et d'EcoleDigitale pointent sur le nouveau domaine (pull requests fusionnées le même jour).
+
+Sur le serveur (fait à la demande de l'utilisateur, en dehors de ce dépôt ; non relu ici) : la redirection est dans `/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net`, et le fichier d'origine est sauvegardé sous `/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net.bak-2026-12-18`. **Cette sauvegarde est le retour arrière : ne pas l'écraser.**
+
+Reste à faire : l'étape 4 (Umami, Search Console et son changement d'adresse, Bing, Google Analytics, réglages du tableau de bord), les fiches tierces et les profils, et **un essai réel du formulaire de démonstration depuis `https://cliniquepro.cloud`** (non fait au 18 décembre).
+
+## Avant la bascule : ne pas fusionner avant l'étape 1 (pour mémoire)
 
 La fusion dans `main` déploie le site. La nouvelle version publie ses adresses canoniques, son plan de site, son `robots.txt` et son `llms.txt` sur `https://cliniquepro.cloud`, et son formulaire de démonstration n'accepte plus que les envois venant de cette adresse. Si le domaine n'affiche pas encore le site, Google recevrait des adresses de référence qui ne répondent pas.
 
@@ -90,7 +102,7 @@ curl -sI https://cliniquepro.cloud/ | grep -i x-commit-sha                      
 
 À ce stade les deux adresses affichent le même site, et l'adresse canonique des pages est encore l'ancienne : c'est normal et sans risque pour Google (le nouveau domaine se présente comme une copie de l'ancien). Le formulaire de démonstration ne fonctionne que sur l'ancienne adresse tant que l'étape 2 n'est pas faite.
 
-### Étape 2 — Fusionner la pull request
+### Étape 2 — Fusionner la pull request — faite le 18 décembre 2026 (commit `73faa19`)
 
 Le déploiement part seul. L'étape « Vérifier que l'adresse publique arrive sur ce conteneur » et le « Contrôle de santé » doivent être verts.
 
@@ -103,13 +115,15 @@ curl -s https://cliniquepro.cloud/sitemap.xml | grep -c 'cliniquepro-web'      #
 curl -s https://cliniquepro.cloud/llms.txt | grep -c 'cliniquepro-web'         # 0
 ```
 
-### Étape 3 — Rediriger l'ancienne adresse (juste après l'étape 2)
+### Étape 3 — Rediriger l'ancienne adresse (juste après l'étape 2) — faite le 18 décembre 2026
+
+**Faite. Ne pas rejouer les commandes ci-dessous** : le fichier en place est déjà la redirection, le recopier comme sauvegarde ferait perdre le vhost d'origine. La sauvegarde à garder est `/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net.bak-2026-12-18`. Par précaution, la commande de sauvegarde n'écrase plus un fichier existant (`cp -n`).
 
 Entre l'étape 2 et celle-ci, l'ancienne adresse affiche encore le site mais son formulaire de démonstration refuse les envois (origine différente) et les visites n'y sont plus comptées. À faire dans la foulée.
 
 ```bash
 scp deploy/nginx/cliniquepro-ancienne-adresse.conf alliance:/tmp/
-ssh alliance "sudo cp /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net.bak-\$(date +%F) \
+ssh alliance "sudo cp -n /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net.bak-\$(date +%F) \
   && sudo cp /tmp/cliniquepro-ancienne-adresse.conf /etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net \
   && sudo nginx -t && sudo systemctl reload nginx"
 ```
@@ -125,7 +139,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://cliniquepro.allianceconsultants
 
 Envoyer ensuite une demande de démonstration de test depuis `https://cliniquepro.cloud` pour confirmer que le formulaire arrive bien.
 
-### Étape 4 — Mesure d'audience et outils des moteurs
+### Étape 4 — Mesure d'audience et outils des moteurs — à faire
 
 - **Umami** : donner au site « CliniquePro » le domaine `cliniquepro.cloud`. Les visites sont comptées dès l'étape 2 (le filtre est dans le site) ; ce réglage garde Umami et le tableau de bord cohérents.
 - **Search Console** : créer la propriété du nouveau domaine, y ajouter le compte de service du tableau de bord, envoyer `https://cliniquepro.cloud/sitemap.xml`, puis déclarer le changement d'adresse depuis l'ancienne propriété (outil « Changement d'adresse » : il faut être propriétaire des deux propriétés avec le même compte Google, et l'ancienne page d'accueil doit déjà rediriger en 301). Garder l'ancienne propriété. Si la validation se fait par balise, renseigner le secret `GOOGLE_SITE_VERIFICATION` du dépôt (il n'existe pas aujourd'hui) ; une validation par enregistrement DNS évite ce secret.
@@ -140,13 +154,13 @@ Envoyer ensuite une demande de démonstration de test depuis `https://cliniquepr
 
 ### Étape 5 — Liens venant des autres sites
 
-Fusionner les pull requests « nouveaux domaines » du site Alliance, d'ImmoTopia et d'EcoleDigitale, puis mettre à jour les fiches tierces et les profils (la page Facebook de CliniquePro en premier).
+Les pull requests « nouveaux domaines » du site Alliance, d'ImmoTopia et d'EcoleDigitale sont fusionnées et en ligne depuis le 18 décembre 2026. Reste à mettre à jour les fiches tierces et les profils (la page Facebook de CliniquePro en premier).
 
 ## Retour arrière
 
 - **Après l'étape 1 seule** : rien à défaire, l'ancienne adresse n'a pas changé. Pour retirer le nouveau domaine : `sudo rm /etc/nginx/sites-enabled/cliniquepro.cloud && sudo nginx -t && sudo systemctl reload nginx`.
 - **Après l'étape 2** : annuler la fusion (`git revert` du commit de fusion, par pull request) ; le déploiement remet l'ancienne adresse dans l'image. En urgence, l'image précédente est gardée sur le serveur sous l'étiquette `cliniquepro-site:avant-ci-…` (voir le README).
-- **Après l'étape 3** : remettre la sauvegarde `cliniquepro-web.allianceconsultants.net.bak-<date>`, puis `sudo nginx -t && sudo systemctl reload nginx`.
+- **Après l'étape 3** (état actuel) : remettre la sauvegarde `/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net.bak-2026-12-18` à la place de `/etc/nginx/sites-available/cliniquepro-web.allianceconsultants.net`, puis `sudo nginx -t && sudo systemctl reload nginx`. Pour revenir aussi à l'ancienne adresse canonique, annuler ensuite la fusion comme après l'étape 2.
 
 Une fois le changement d'adresse déclaré dans Search Console, un retour arrière coûte du temps d'indexation : ne le déclarer qu'après quelques jours sans incident.
 
