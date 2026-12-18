@@ -1,4 +1,4 @@
-# Intégration continue du site vitrine CliniquePro (https://cliniquepro-web.allianceconsultants.net),
+# Intégration continue du site vitrine CliniquePro (https://cliniquepro.cloud),
 # sur le modèle de celle du site ImmoTopia.
 # Aucun secret : le formulaire lit N8N_WEBHOOK_URL à l'exécution et les variables NEXT_PUBLIC_*
 # ont des valeurs par défaut dans le code, le build n'a donc besoin de rien.

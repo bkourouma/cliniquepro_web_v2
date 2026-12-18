@@ -47,7 +47,7 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           build-args: |
             BUILD_COMMIT_SHA=${{ github.sha }}
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://cliniquepro-web.allianceconsultants.net' }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://cliniquepro.cloud' }}
             NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL || 'https://cliniquepro.allianceconsultants.net/demo-login' }}
             NEXT_PUBLIC_BOOKING_URL=${{ vars.NEXT_PUBLIC_BOOKING_URL || 'https://calendly.com/immotopia/demo-cliniquepro' }}
             GOOGLE_SITE_VERIFICATION=${{ secrets.GOOGLE_SITE_VERIFICATION }}
@@ -67,7 +67,7 @@ jobs:
       APP_DIR: /home/deployer/apps/cliniquepro-web-v2
       APP_URL: http://127.0.0.1:3030
       IMAGE: cliniquepro-site
-      PUBLIC_APP_URL: https://cliniquepro-web.allianceconsultants.net
+      PUBLIC_APP_URL: https://cliniquepro.cloud
     steps:
       - uses: actions/checkout@v4
       - name: Vérifier la branche publiée
@@ -82,6 +82,29 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vérifier que l'adresse publique arrive sur ce conteneur
+        shell: bash
+        run: |
+          set -uo pipefail
+          # La nouvelle image publie ses adresses canoniques, son plan de site et son robots.txt sur $PUBLIC_APP_URL.
+          # Si cette adresse n'arrive pas encore sur le conteneur en service (DNS, certificat ou nginx pas en place),
+          # on s'arrête ici : rien n'est synchronisé ni remplacé, le site en ligne ne change pas.
+          # Sans conteneur en service (première installation), ce contrôle est sauté.
+          sha_of() {
+            curl -sS -o /dev/null -D - --max-time 15 "$1/robots.txt" 2>/dev/null \
+              | awk -F ': *' 'tolower($1) == "x-commit-sha" { sub(/\r$/, "", $2); print $2 }'
+          }
+          LOCAL_SHA=$(sha_of "$APP_URL" || true)
+          if [ -z "$LOCAL_SHA" ]; then
+            echo "Aucun conteneur identifiable en service sur $APP_URL : contrôle de l'adresse publique sauté."
+            exit 0
+          fi
+          PUBLIC_SHA=$(sha_of "$PUBLIC_APP_URL" || true)
+          if [ "$PUBLIC_SHA" != "$LOCAL_SHA" ]; then
+            echo "::error::$PUBLIC_APP_URL n'arrive pas encore sur ce conteneur (DNS, certificat ou nginx). Déploiement annulé, le site en ligne n'est pas modifié. Voir docs/BASCULE-DOMAINE-cliniquepro-cloud.md (étape 1)."
+            exit 1
+          fi
+          echo "OK : $PUBLIC_APP_URL arrive bien sur le conteneur en service (${LOCAL_SHA::7})."
       - name: Synchroniser le code vers le serveur
         shell: bash
         run: |

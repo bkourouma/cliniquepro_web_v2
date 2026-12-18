@@ -68,7 +68,7 @@ describe("consentement : états et durée de validité", () => {
 });
 
 describe("balise Google Analytics : conditions de chargement", () => {
-  const host = "cliniquepro-web.allianceconsultants.net";
+  const host = "cliniquepro.cloud";
   const ok = { nodeEnv: "production", hostname: host, consent: "accepted" };
 
   it("ne charge que si production + bon domaine + accepté", () => {
@@ -81,7 +81,8 @@ describe("balise Google Analytics : conditions de chargement", () => {
     for (const env of ["development", "test", undefined]) assert.equal(consent.shouldLoadAnalytics({ ...ok, nodeEnv: env }), false);
   });
   it("ne charge pas hors du bon domaine (local, application, aperçu, autre site)", () => {
-    for (const h of ["localhost", "", "cliniquepro.allianceconsultants.net", "allianceconsultants.net", `preview.${host}`, "evil.example"]) {
+    // « cliniquepro-web.allianceconsultants.net » : ancienne adresse du site, redirigée vers cliniquepro.cloud.
+    for (const h of ["localhost", "", "cliniquepro.allianceconsultants.net", "cliniquepro-web.allianceconsultants.net", "allianceconsultants.net", `www.${host}`, `preview.${host}`, "evil.example"]) {
       assert.equal(consent.shouldLoadAnalytics({ ...ok, hostname: h }), false, h);
     }
   });
@@ -119,10 +120,8 @@ describe("retrait du consentement", () => {
   });
 
   it("liste l'hôte et ses domaines parents", () => {
-    assert.deepEqual(consent.cookieDomains("cliniquepro-web.allianceconsultants.net"), [
-      "cliniquepro-web.allianceconsultants.net",
-      "allianceconsultants.net",
-    ]);
+    assert.deepEqual(consent.cookieDomains("cliniquepro.cloud"), ["cliniquepro.cloud"]);
+    assert.deepEqual(consent.cookieDomains("www.cliniquepro.cloud"), ["www.cliniquepro.cloud", "cliniquepro.cloud"]);
   });
 
   it("refus : drapeau ga-disable à vrai et cookies _ga*, _gid, _gat* expirés", () => {
@@ -136,12 +135,12 @@ describe("retrait du consentement", () => {
       },
     };
     const win: Record<string, unknown> = {};
-    consent.applyConsentEffects(win, doc, "cliniquepro-web.allianceconsultants.net", ga.GA_MEASUREMENT_ID, "refused");
+    consent.applyConsentEffects(win, doc, "cliniquepro.cloud", ga.GA_MEASUREMENT_ID, "refused");
     assert.equal(win["ga-disable-G-T7NBZ6WY80"], true);
     for (const n of ["_ga", "_ga_T7NBZ6WY80", "_gid", "_gat_gtag"]) {
       assert.ok(writes.some((w) => w.startsWith(`${n}=;`) && w.includes("max-age=0")), n);
     }
-    assert.ok(writes.some((w) => w.includes("domain=.allianceconsultants.net")));
+    assert.ok(writes.some((w) => w.includes("domain=.cliniquepro.cloud")));
     assert.ok(!writes.some((w) => w.startsWith("autre=")));
   });
 
@@ -156,7 +155,7 @@ describe("retrait du consentement", () => {
       },
     };
     const win: Record<string, unknown> = {};
-    consent.applyConsentEffects(win, doc, "cliniquepro-web.allianceconsultants.net", ga.GA_MEASUREMENT_ID, "accepted");
+    consent.applyConsentEffects(win, doc, "cliniquepro.cloud", ga.GA_MEASUREMENT_ID, "accepted");
     assert.equal(win["ga-disable-G-T7NBZ6WY80"], false);
     assert.deepEqual(writes, []);
   });
