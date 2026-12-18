@@ -24,7 +24,16 @@ Une fusion trop tôt donne donc un déploiement rouge, sans effet sur le site. C
 | Variables du dépôt GitHub (`NEXT_PUBLIC_SITE_URL`…) | Aucune : ce sont les valeurs par défaut du workflow qui servent |
 | Courrier du domaine (`MX`) | Pointe chez Hostinger ; ce chantier n'y touche pas |
 
-Le DNS est donc déjà en place. Il reste le certificat, nginx, puis la fusion.
+Ce tableau date de 17 h 40 UTC : le DNS était en place, il restait le certificat, nginx, puis la fusion.
+
+**Mise à jour du 18 décembre 2026, 18 h 11 UTC : l'étape 1 est faite.** Constat par requêtes publiques (le serveur n'a pas été consulté) :
+
+- certificat Let's Encrypt pour `cliniquepro.cloud` et `www.cliniquepro.cloud`, valable jusqu'au 18 mars 2027 ;
+- `https://cliniquepro.cloud/` répond 200 et sert la version en ligne (même `x-commit-sha` et même `robots.txt` que l'ancienne adresse) ;
+- `www` et `http` renvoient en 301 vers `https://cliniquepro.cloud/…` en gardant le chemin ;
+- l'adresse canonique des pages est encore l'ancienne, comme attendu à ce stade.
+
+Les contrôles de l'étape 1 passent : reprendre à l'étape 2. La configuration nginx réellement installée n'a pas été lue ; elle peut différer des fichiers proposés dans `deploy/nginx/`.
 
 ## Ce que change la pull request
 
