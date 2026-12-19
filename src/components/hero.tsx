@@ -280,9 +280,10 @@ function Card({ card, active, near }: { card: HeroCard; active: boolean; near: b
           <Image
             src={card.image}
             alt={card.imageAlt ?? ""}
-            fill
+            width={1000}
+            height={1333}
             sizes="(max-width: 768px) 88vw, 40vw"
-            className={`object-cover ${card.imageClass ?? "object-[center_22%]"} transition-transform duration-[1.6s] ease-out ${active ? "scale-100" : "scale-110"}`}
+            className={`absolute inset-0 size-full object-cover ${card.imageClass ?? "object-[center_22%]"} transition-transform duration-[1.6s] ease-out ${active ? "scale-100" : "scale-110"}`}
             draggable={false}
             priority={card.id === "agenda"}
           />

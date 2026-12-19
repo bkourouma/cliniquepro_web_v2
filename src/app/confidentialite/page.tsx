@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { contact, legal } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Confidentialité",
+  title: "Confidentialité et données personnelles",
   description: "Données collectées, finalités, durée de conservation et droits des personnes sur le site CliniquePro.",
   path: "/confidentialite",
 });
