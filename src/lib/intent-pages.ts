@@ -149,7 +149,7 @@ export const intentPages: IntentPage[] = [
       {
         h2: "Ce que couvre la Gestion opérationnelle pour un cabinet",
         paragraphs: [
-          "Le pack Gestion opérationnelle couvre le parcours du patient, de l'accueil à la prescription. Pour un cabinet, il suffit pour tenir l'agenda, ouvrir et suivre les dossiers, consulter, prescrire et gérer la prise en charge par l'assurance.",
+          "Le pack Gestion opérationnelle couvre le parcours du patient, de l'accueil à la prescription. Pour un cabinet (voir aussi le [guide pour optimiser son logiciel de cabinet médical](/guides/guide-logiciel-de-gestion-de-cabinet-medical)), il suffit pour tenir l'agenda, ouvrir et suivre les dossiers, consulter, prescrire et gérer la prise en charge par l'assurance.",
         ],
         bullets: [
           "Dossiers patients et dossier médical, toutes spécialités",
@@ -174,7 +174,7 @@ export const intentPages: IntentPage[] = [
       {
         h2: "Dossier patient, constantes, consultation, ordonnances",
         paragraphs: [
-          "Chaque patient a un dossier unique : identité, contacts, assurances, historique. Le médecin saisit le motif, les antécédents, le diagnostic et la prescription dans un modèle de consultation que vous paramétrez pour votre spécialité. Il émet ensuite l'ordonnance, le bulletin d'examens ou le certificat médical depuis le même écran, sur votre papier à en-tête. Voir le [dossier patient informatisé](/dossier-patient-informatise).",
+          "Chaque patient a un dossier unique : identité, contacts, assurances, historique. Le médecin saisit le motif, les antécédents, le diagnostic et la prescription dans un modèle de consultation que vous paramétrez pour votre spécialité. Il émet ensuite l'ordonnance, le bulletin d'examens ou le certificat médical depuis le même écran, sur votre papier à en-tête (voir les [documents et impressions](/wiki/documents) et les [médecins et spécialités](/wiki/medecins)). Voir le [dossier patient informatisé](/dossier-patient-informatise).",
         ],
       },
       {
@@ -192,7 +192,7 @@ export const intentPages: IntentPage[] = [
       {
         h2: "Saisie hors connexion et plusieurs cabinets",
         paragraphs: [
-          "Si la connexion se coupe, la saisie des consultations, des rendez-vous et des paiements peut continuer, puis elle est synchronisée au retour du réseau ([en savoir plus](/logiciel-clinique-hors-connexion)). Si vous exercez dans plusieurs cabinets, ils peuvent être gérés sous un même compte. L'hébergement des données est au choix : cloud, ou serveur local installé dans le cabinet.",
+          "Si la connexion se coupe, la saisie des consultations, des rendez-vous et des paiements peut continuer, puis elle est synchronisée au retour du réseau (voir la [saisie hors connexion](/logiciel-clinique-hors-connexion)). Si vous exercez dans plusieurs cabinets, ils peuvent être gérés sous un même compte. L'hébergement des données est au choix : cloud, ou serveur local installé dans le cabinet.",
         ],
       },
       { h2: "Prix pour un cabinet", price: "operationnel" },
@@ -219,6 +219,8 @@ export const intentPages: IntentPage[] = [
     wiki: [
       { href: "/wiki/clinique", label: "Clinique médicale : consultations, agenda, ordonnances, certificats" },
       { href: "/wiki/patients", label: "Patients : le dossier administratif" },
+      { href: "/wiki/medecins", label: "Médecins et spécialités : toutes les actions" },
+      { href: "/wiki/documents", label: "Documents et impressions : ordonnances, certificats, en-têtes" },
     ],
   },
 

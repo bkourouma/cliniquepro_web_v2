@@ -124,7 +124,7 @@ export const guides: Guide[] = [
   {
     slug: "guide-logiciel-de-gestion-de-cabinet-medical",
     title: "Optimiser son logiciel de cabinet médical",
-    h1: "Guide pratique : comment optimiser votre logiciel de gestion de cabinet médical",
+    h1: "Optimiser son logiciel de gestion de cabinet médical : guide pratique",
     description: "Une méthode en 4 étapes pour tirer le meilleur de votre logiciel de gestion de cabinet médical : audit, choix, mise en place, suivi.",
     published: "2026-12-16",
     lead: "Un logiciel de gestion de cabinet médical ne produit des effets que s'il est bien choisi, bien installé et bien utilisé. Ce guide propose une méthode en quatre étapes pour les médecins, les directeurs de cliniques privées, les gestionnaires de centres médicaux et les comptables de santé. Il traite de gestion d'établissement, sans conseil médical.",
