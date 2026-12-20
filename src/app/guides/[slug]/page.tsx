@@ -60,6 +60,12 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               ← Tous les guides
             </Link>
           </p>
+          {guides.filter((other) => other.slug !== g.slug).map((other) => (
+            <p key={other.slug} className="mt-4">
+              Lire aussi :{" "}
+              <Link href={guidePath(other.slug)} className="font-semibold text-brand-600 hover:underline">{other.title}</Link>
+            </p>
+          ))}
           <div className="mt-6">
             <DemoButton className="rounded-full bg-gradient-to-r from-brand-500 to-leaf-500 px-8 py-4 font-semibold text-white shadow-[0_10px_40px_-10px_rgba(18,196,106,0.7)]">
               Demander une démonstration

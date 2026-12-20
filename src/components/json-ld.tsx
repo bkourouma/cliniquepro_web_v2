@@ -93,6 +93,8 @@ export function SoftwareJsonLd() {
           name: p.name,
           description: p.audience,
           url: absoluteUrl("/tarifs"),
+          // Vendeur : l'éditeur, même entité que dans les données structurées du site (aucune adresse ni donnée inventée).
+          seller: { "@id": PUBLISHER_ID },
           price: p.monthly,
           priceCurrency: "XOF",
           // Offre en vente, ouverte à la Côte d'Ivoire d'abord (décision de l'éditeur du 13 octobre 2026).
