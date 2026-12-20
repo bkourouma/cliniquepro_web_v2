@@ -135,7 +135,7 @@ export default function AProposPage() {
             <li>
               Facebook : <a href={social.facebook} target="_blank" rel="noopener noreferrer me" className={link}>page CliniquePro</a>
             </li>
-            <li>Adresse : {contact.city}</li>
+            <li>Adresse : {contact.postalLine}</li>
           </ul>
           <div className="mt-8">
             <DemoButton className="rounded-full bg-gradient-to-r from-brand-500 to-leaf-500 px-8 py-4 font-semibold text-white shadow-[0_10px_40px_-10px_rgba(18,196,106,0.7)]">

@@ -43,3 +43,30 @@ describe("identité de l'éditeur", () => {
     assert.match(llms, /créée en \$\{legal\.publisherFounded\}/);
   });
 });
+
+describe("adresse postale publiée", () => {
+  it("déclare la rue et la boîte postale exactes dans site.ts, sans code postal inventé", () => {
+    assert.match(site, /streetAddress: "23 BP 880 Abidjan 23"/);
+    assert.match(site, /postOfficeBoxNumber: "23 BP 880"/);
+    assert.match(site, /locality: "Abidjan"/);
+    assert.match(site, /country: "CI"/);
+    assert.doesNotMatch(site, /postalCode: "/);
+  });
+
+  it("émet la boîte postale dans le PostalAddress des données structurées", () => {
+    assert.match(jsonLd, /postOfficeBoxNumber: contact\.address\.postOfficeBoxNumber/);
+    assert.match(jsonLd, /addressLocality: contact\.address\.locality/);
+    assert.match(jsonLd, /addressCountry: contact\.address\.country/);
+  });
+
+  it("affiche l'adresse complète sur le contact, à propos, le pied de page et llms.txt", () => {
+    const contactPage = read("src/app/contact/page.tsx");
+    const aPropos = read("src/app/a-propos/page.tsx");
+    const finalCta = read("src/components/final-cta.tsx");
+    assert.match(site, /postalLine: "23 BP 880 Abidjan 23, Côte d'Ivoire"/);
+    assert.match(contactPage, /contact\.postalLine/);
+    assert.match(aPropos, /Adresse : \{contact\.postalLine\}/);
+    assert.match(finalCta, /\{contact\.postalLine\}/);
+    assert.match(llms, /contact\.postalLine/);
+  });
+});

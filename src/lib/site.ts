@@ -32,10 +32,24 @@ export const contact = {
   whatsappMessage: "Bonjour CliniquePro, je souhaite en savoir plus sur votre logiciel de gestion de clinique.",
   email: "cliniquepro@allianceconsultants.net",
   city: "Abidjan, Côte d'Ivoire",
-  // Adresse postale d'Alliance Consultants, telle que publiée sur https://allianceconsultants.net (pied de page,
-  // /a-propos, /privacy et données structurées, relevé le 13 octobre 2026) : ville et pays seulement, ni rue ni quartier.
-  // Ne pas en inventer : si l'éditeur publie une rue, l'ajouter ici (streetAddress) et elle alimentera les données structurées.
-  address: { locality: "Abidjan", country: "CI", countryName: "Côte d'Ivoire" } as { locality: string; country: string; countryName: string; streetAddress?: string; postalCode?: string },
+  // Adresse postale d'Alliance Consultants (boîte postale fournie par l'éditeur, décembre 2026). Aucun code postal
+  // n'est publié : ne pas en inventer. Elle alimente le PostalAddress des données structurées et le texte affiché.
+  address: {
+    streetAddress: "23 BP 880 Abidjan 23",
+    postOfficeBoxNumber: "23 BP 880",
+    locality: "Abidjan",
+    country: "CI",
+    countryName: "Côte d'Ivoire",
+  } as {
+    locality: string;
+    country: string;
+    countryName: string;
+    streetAddress?: string;
+    postOfficeBoxNumber?: string;
+    postalCode?: string;
+  },
+  // Adresse complète telle qu'affichée (pied de page, contact, à propos, llms.txt).
+  postalLine: "23 BP 880 Abidjan 23, Côte d'Ivoire",
 };
 
 // Profils officiels de la marque (données structurées « sameAs » et pied de page)
