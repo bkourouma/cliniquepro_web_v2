@@ -10,6 +10,22 @@ import { intentRoute } from "@/lib/intent-routes";
 import { wikiDomainPages } from "@/lib/intent-pages";
 import { pageMetadata } from "@/lib/seo";
 import { countItems, domainBySlug, domainEditorial, wikiDomains, WIKI_UPDATED_ON } from "@/lib/wiki";
+import { guideBySlug, guidePath } from "@/lib/guides";
+
+/** Maillage entre domaines : chaque domaine renvoie vers les domaines voisins qui le complètent (liens HTML rendus au serveur). */
+const crossDomains: Record<string, string[]> = {
+  patients: ["pilotage"],
+  reception: ["documents", "medecins"],
+  clinique: ["documents", "medecins"],
+  argent: ["documents", "pilotage"],
+  medecins: ["pilotage"],
+  administration: ["medecins"],
+};
+
+/** Guides qui approfondissent un domaine. */
+const domainGuides: Record<string, string[]> = {
+  medecins: ["guide-logiciel-de-gestion-de-cabinet-medical"],
+};
 
 export function generateStaticParams() {
   return wikiDomains.map((d) => ({ domaine: d.slug }));
@@ -29,6 +45,14 @@ export default async function WikiDomainPage({ params }: PageProps<"/wiki/[domai
   const editorial = domainEditorial[d.slug];
   const related = editorial ? features.filter((f) => editorial.featureIds.includes(f.id)) : [];
   const landings = (wikiDomainPages[d.slug] ?? []).map((slug) => intentRoute(slug));
+  const neighbours = (crossDomains[d.slug] ?? []).flatMap((slug) => {
+    const other = domainBySlug(slug);
+    return other ? [other] : [];
+  });
+  const guides = (domainGuides[d.slug] ?? []).flatMap((slug) => {
+    const guide = guideBySlug(slug);
+    return guide ? [guide] : [];
+  });
 
   return (
     <>
@@ -83,6 +107,30 @@ export default async function WikiDomainPage({ params }: PageProps<"/wiki/[domai
                   .
                 </p>
               )}
+            </div>
+          </section>
+        )}
+        {(neighbours.length > 0 || guides.length > 0) && (
+          <section className="mx-auto max-w-6xl px-5 pt-14">
+            <div className="rounded-[22px] border border-ink-900/[0.07] bg-white p-6 text-ink-900/75 shadow-sm md:p-8">
+              {neighbours.length > 0 && (
+                <p>
+                  Domaines liés :{" "}
+                  {neighbours.map((n, i) => (
+                    <span key={n.slug}>
+                      {i > 0 && (i === neighbours.length - 1 ? " et " : ", ")}
+                      <Link href={`/wiki/${n.slug}`} className="font-semibold text-brand-600 hover:underline">{n.title.toLowerCase()}</Link>
+                    </span>
+                  ))}
+                  .
+                </p>
+              )}
+              {guides.map((g) => (
+                <p key={g.slug} className={neighbours.length > 0 ? "mt-3" : undefined}>
+                  Pour comparer les solutions avant de choisir, lire le guide{" "}
+                  <Link href={guidePath(g.slug)} className="font-semibold text-brand-600 hover:underline">{g.title}</Link>.
+                </p>
+              ))}
             </div>
           </section>
         )}
