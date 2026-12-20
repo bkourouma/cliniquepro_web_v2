@@ -96,7 +96,7 @@ export function FinalCta() {
               <Mail className="size-4 shrink-0" /> {contact.email}
             </a>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4" /> {contact.city}
+              <MapPin className="size-4" /> {contact.postalLine}
             </span>
           </FooterCol>
         </div>

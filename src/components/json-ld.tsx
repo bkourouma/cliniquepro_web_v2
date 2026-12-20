@@ -18,10 +18,11 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-/** Adresse postale d'Alliance Consultants, telle que publiée sur allianceconsultants.net (ville et pays ; rue seulement si site.ts en contient une). */
+/** Adresse postale d'Alliance Consultants (boîte postale, ville, pays ; aucun code postal inventé). */
 const postalAddress = {
   "@type": "PostalAddress",
   ...(contact.address.streetAddress ? { streetAddress: contact.address.streetAddress } : {}),
+  ...(contact.address.postOfficeBoxNumber ? { postOfficeBoxNumber: contact.address.postOfficeBoxNumber } : {}),
   addressLocality: contact.address.locality,
   ...(contact.address.postalCode ? { postalCode: contact.address.postalCode } : {}),
   addressCountry: contact.address.country,

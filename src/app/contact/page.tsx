@@ -20,7 +20,7 @@ export default function ContactPage() {
     { icon: Phone, label: "Téléphone", value: contact.phone, href: contact.phoneHref },
     { icon: MessageCircle, label: "WhatsApp", value: "Écrire sur WhatsApp", href: whatsappLink() },
     { icon: Mail, label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
-    { icon: MapPin, label: "Adresse", value: `${legal.publisher}, ${contact.city}` },
+    { icon: MapPin, label: "Adresse", value: `${legal.publisher}, ${contact.postalLine}` },
   ];
   return (
     <>
